@@ -1,31 +1,24 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = "postgresql://username:password@localhost:5432/your_database"
 }
-
 model User {
-  id Int @id @default(autoincrement())
-  username String @unique
-  email String @unique
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  email     String   @unique
   password  String
   createdAt DateTime @default(now())
-  posts Post[]
+  posts     Post[]
 }
 
-model Post{
-  id  Int @id @default(autoincrement())
-  title String
-  content String?
-  authorId Int
-  author User @relation(fields: [authorId],references: [id])
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String?
+  authorId  Int
+  author    User     @relation(fields: [authorId], references: [id])
 }
